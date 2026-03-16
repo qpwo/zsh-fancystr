@@ -103,7 +103,7 @@ int nocorrect;
 /**/
 mod_export int zlemetacs, zlemetall;
 
-/* inwhat says what exactly we are in     *
+/* inwhat says what exactly we are in	 *
  * (its value is one of the IN_* things). */
 
 /**/
@@ -169,39 +169,39 @@ static struct lexbufstate lexbuf_raw;
 
 /**/
 mod_export char *tokstrings[WHILE + 1] = {
-    NULL,	/* NULLTOK	  0  */
-    ";",	/* SEPER	     */
-    "\\n",	/* NEWLIN	     */
-    ";",	/* SEMI		     */
-    ";;",	/* DSEMI	     */
-    "&",	/* AMPER	  5  */
-    "(",	/* INPAR	     */
-    ")",	/* OUTPAR	     */
-    "||",	/* DBAR		     */
-    "&&",	/* DAMPER	     */
-    ">",	/* OUTANG	  10 */
-    ">|",	/* OUTANGBANG	     */
-    ">>",	/* DOUTANG	     */
-    ">>|",	/* DOUTANGBANG	     */
-    "<",	/* INANG	     */
-    "<>",	/* INOUTANG	  15 */
-    "<<",	/* DINANG	     */
-    "<<-",	/* DINANGDASH	     */
-    "<&",	/* INANGAMP	     */
-    ">&",	/* OUTANGAMP	     */
-    "&>",	/* AMPOUTANG	  20 */
-    "&>|",	/* OUTANGAMPBANG     */
-    ">>&",	/* DOUTANGAMP	     */
-    ">>&|",	/* DOUTANGAMPBANG    */
-    "<<<",	/* TRINANG	     */
-    "|",	/* BAR		  25 */
-    "|&",	/* BARAMP	     */
-    "()",	/* INOUTPAR	     */
-    "((",	/* DINPAR	     */
-    "))",	/* DOUTPAR	     */
-    "&|",	/* AMPERBANG	  30 */
-    ";&",	/* SEMIAMP	     */
-    ";|",	/* SEMIBAR	     */
+	NULL,	/* NULLTOK	  0  */
+	";",	/* SEPER		 */
+	"\\n",	/* NEWLIN		 */
+	";",	/* SEMI			 */
+	";;",	/* DSEMI		 */
+	"&",	/* AMPER	  5  */
+	"(",	/* INPAR		 */
+	")",	/* OUTPAR		 */
+	"||",	/* DBAR			 */
+	"&&",	/* DAMPER		 */
+	">",	/* OUTANG	  10 */
+	">|",	/* OUTANGBANG		 */
+	">>",	/* DOUTANG		 */
+	">>|",	/* DOUTANGBANG		 */
+	"<",	/* INANG		 */
+	"<>",	/* INOUTANG	  15 */
+	"<<",	/* DINANG		 */
+	"<<-",	/* DINANGDASH		 */
+	"<&",	/* INANGAMP		 */
+	">&",	/* OUTANGAMP		 */
+	"&>",	/* AMPOUTANG	  20 */
+	"&>|",	/* OUTANGAMPBANG	 */
+	">>&",	/* DOUTANGAMP		 */
+	">>&|",	/* DOUTANGAMPBANG	*/
+	"<<<",	/* TRINANG		 */
+	"|",	/* BAR		  25 */
+	"|&",	/* BARAMP		 */
+	"()",	/* INOUTPAR		 */
+	"((",	/* DINPAR		 */
+	"))",	/* DOUTPAR		 */
+	"&|",	/* AMPERBANG	  30 */
+	";&",	/* SEMIAMP		 */
+	";|",	/* SEMIBAR		 */
 };
 
 /* lexical state */
@@ -215,27 +215,27 @@ static struct lexbufstate lexbuf = { NULL, 256, 0 };
 void
 lex_context_save(struct lex_stack *ls, int toplevel)
 {
-    (void)toplevel;
+	(void)toplevel;
 
-    ls->dbparens = dbparens;
-    ls->isfirstln = isfirstln;
-    ls->isfirstch = isfirstch;
-    ls->lexflags = lexflags;
+	ls->dbparens = dbparens;
+	ls->isfirstln = isfirstln;
+	ls->isfirstch = isfirstch;
+	ls->lexflags = lexflags;
 
-    ls->tok = tok;
-    ls->tokstr = tokstr;
-    ls->zshlextext = zshlextext;
-    ls->lexbuf = lexbuf;
-    ls->lex_add_raw = lex_add_raw;
-    ls->tokstr_raw = tokstr_raw;
-    ls->lexbuf_raw = lexbuf_raw;
-    ls->lexstop = lexstop;
-    ls->toklineno = toklineno;
+	ls->tok = tok;
+	ls->tokstr = tokstr;
+	ls->zshlextext = zshlextext;
+	ls->lexbuf = lexbuf;
+	ls->lex_add_raw = lex_add_raw;
+	ls->tokstr_raw = tokstr_raw;
+	ls->lexbuf_raw = lexbuf_raw;
+	ls->lexstop = lexstop;
+	ls->toklineno = toklineno;
 
-    tokstr = zshlextext = lexbuf.ptr = NULL;
-    lexbuf.siz = 256;
-    tokstr_raw = lexbuf_raw.ptr = NULL;
-    lexbuf_raw.siz = lexbuf_raw.len = lex_add_raw = 0;
+	tokstr = zshlextext = lexbuf.ptr = NULL;
+	lexbuf.siz = 256;
+	tokstr_raw = lexbuf_raw.ptr = NULL;
+	lexbuf_raw.siz = lexbuf_raw.len = lex_add_raw = 0;
 }
 
 /* restore lexical context */
@@ -244,71 +244,71 @@ lex_context_save(struct lex_stack *ls, int toplevel)
 mod_export void
 lex_context_restore(const struct lex_stack *ls, int toplevel)
 {
-    (void)toplevel;
+	(void)toplevel;
 
-    dbparens = ls->dbparens;
-    isfirstln = ls->isfirstln;
-    isfirstch = ls->isfirstch;
-    lexflags = ls->lexflags;
-    tok = ls->tok;
-    tokstr = ls->tokstr;
-    zshlextext = ls->zshlextext;
-    lexbuf = ls->lexbuf;
-    lex_add_raw = ls->lex_add_raw;
-    tokstr_raw = ls->tokstr_raw;
-    lexbuf_raw = ls->lexbuf_raw;
-    lexstop = ls->lexstop;
-    toklineno = ls->toklineno;
+	dbparens = ls->dbparens;
+	isfirstln = ls->isfirstln;
+	isfirstch = ls->isfirstch;
+	lexflags = ls->lexflags;
+	tok = ls->tok;
+	tokstr = ls->tokstr;
+	zshlextext = ls->zshlextext;
+	lexbuf = ls->lexbuf;
+	lex_add_raw = ls->lex_add_raw;
+	tokstr_raw = ls->tokstr_raw;
+	lexbuf_raw = ls->lexbuf_raw;
+	lexstop = ls->lexstop;
+	toklineno = ls->toklineno;
 }
 
 /**/
 void
 zshlex(void)
 {
-    if (tok == LEXERR)
+	if (tok == LEXERR)
 	return;
-    do {
+	do {
 	if (inrepeat_)
-	    ++inrepeat_;
+		++inrepeat_;
 	if (inrepeat_ == 3 && (isset(SHORTLOOPS) || isset(SHORTREPEAT)))
-	    incmdpos = 1;
+		incmdpos = 1;
 	tok = gettok();
-    } while (tok != ENDINPUT && exalias());
-    nocorrect &= 1;
-    if (tok == NEWLIN || tok == ENDINPUT) {
+	} while (tok != ENDINPUT && exalias());
+	nocorrect &= 1;
+	if (tok == NEWLIN || tok == ENDINPUT) {
 	while (hdocs) {
-	    struct heredocs *next = hdocs->next;
-	    char *doc, *munged_term;
+		struct heredocs *next = hdocs->next;
+		char *doc, *munged_term;
 
-	    hwbegin(0);
-	    cmdpush(hdocs->type == REDIR_HEREDOC ? CS_HEREDOC : CS_HEREDOCD);
-	    munged_term = dupstring(hdocs->str);
-	    STOPHIST
-	    doc = gethere(&munged_term, hdocs->type);
-	    ALLOWHIST
-	    cmdpop();
-	    hwend();
-	    if (!doc) {
+		hwbegin(0);
+		cmdpush(hdocs->type == REDIR_HEREDOC ? CS_HEREDOC : CS_HEREDOCD);
+		munged_term = dupstring(hdocs->str);
+		STOPHIST
+		doc = gethere(&munged_term, hdocs->type);
+		ALLOWHIST
+		cmdpop();
+		hwend();
+		if (!doc) {
 		zerr("here document too large");
 		while (hdocs) {
-		    next = hdocs->next;
-		    zfree(hdocs, sizeof(struct heredocs));
-		    hdocs = next;
+			next = hdocs->next;
+			zfree(hdocs, sizeof(struct heredocs));
+			hdocs = next;
 		}
 		tok = LEXERR;
 		break;
-	    }
-	    setheredoc(hdocs->pc, REDIR_HERESTR, doc, hdocs->str,
-		       munged_term);
-	    zfree(hdocs, sizeof(struct heredocs));
-	    hdocs = next;
+		}
+		setheredoc(hdocs->pc, REDIR_HERESTR, doc, hdocs->str,
+			   munged_term);
+		zfree(hdocs, sizeof(struct heredocs));
+		hdocs = next;
 	}
-    }
-    if (tok != NEWLIN)
+	}
+	if (tok != NEWLIN)
 	isnewlin = 0;
-    else
+	else
 	isnewlin = (inbufct) ? -1 : 1;
-    if (tok == SEMI || (tok == NEWLIN && !(lexflags & LEXFLAGS_NEWLINE)))
+	if (tok == SEMI || (tok == NEWLIN && !(lexflags & LEXFLAGS_NEWLINE)))
 	tok = SEPER;
 }
 
@@ -316,56 +316,56 @@ zshlex(void)
 mod_export void
 ctxtlex(void)
 {
-    static int oldpos;
+	static int oldpos;
 
-    zshlex();
-    switch (tok) {
-    case SEPER:
-    case NEWLIN:
-    case SEMI:
-    case DSEMI:
-    case SEMIAMP:
-    case SEMIBAR:
-    case AMPER:
-    case AMPERBANG:
-    case INPAR:
-    case INBRACE:
-    case DBAR:
-    case DAMPER:
-    case BAR:
-    case BARAMP:
-    case INOUTPAR:
-    case DOLOOP:
-    case THEN:
-    case ELIF:
-    case ELSE:
-    case DOUTBRACK:
+	zshlex();
+	switch (tok) {
+	case SEPER:
+	case NEWLIN:
+	case SEMI:
+	case DSEMI:
+	case SEMIAMP:
+	case SEMIBAR:
+	case AMPER:
+	case AMPERBANG:
+	case INPAR:
+	case INBRACE:
+	case DBAR:
+	case DAMPER:
+	case BAR:
+	case BARAMP:
+	case INOUTPAR:
+	case DOLOOP:
+	case THEN:
+	case ELIF:
+	case ELSE:
+	case DOUTBRACK:
 	incmdpos = 1;
 	break;
-    case STRING:
-    case TYPESET:
+	case STRING:
+	case TYPESET:
  /* case ENVSTRING: */
-    case ENVARRAY:
-    case OUTPAR:
-    case CASE:
-    case DINBRACK:
+	case ENVARRAY:
+	case OUTPAR:
+	case CASE:
+	case DINBRACK:
 	incmdpos = 0;
 	break;
 
-    default:
+	default:
 	/* nothing to do, keep compiler happy */
 	break;
-    }
-    if (tok != DINPAR)
+	}
+	if (tok != DINPAR)
 	infor = tok == FOR ? 2 : 0;
-    if (IS_REDIROP(tok) || tok == FOR || tok == FOREACH || tok == SELECT) {
+	if (IS_REDIROP(tok) || tok == FOR || tok == FOREACH || tok == SELECT) {
 	inredir = 1;
 	oldpos = incmdpos;
 	incmdpos = 0;
-    } else if (inredir) {
+	} else if (inredir) {
 	incmdpos = oldpos;
 	inredir = 0;
-    }
+	}
 }
 
 #define LX1_BKSLASH 0
@@ -409,29 +409,29 @@ static unsigned char lexact1[256], lexact2[256], lextok2[256];
 void
 initlextabs(void)
 {
-    int t0;
-    static char *lx1 = "\\q\n;!&|(){}[]<>";
-    static char *lx2 = ";)|$[]~({}><=\\\'\"`,-!";
+	int t0;
+	static char *lx1 = "\\q\n;!&|(){}[]<>";
+	static char *lx2 = ";)|$[]~({}><=\\\'\"`,-!";
 
-    for (t0 = 0; t0 != 256; t0++) {
-       lexact1[t0] = LX1_OTHER;
+	for (t0 = 0; t0 != 256; t0++) {
+	   lexact1[t0] = LX1_OTHER;
 	lexact2[t0] = LX2_OTHER;
 	lextok2[t0] = t0;
-    }
-    for (t0 = 0; lx1[t0]; t0++)
+	}
+	for (t0 = 0; lx1[t0]; t0++)
 	lexact1[(int)lx1[t0]] = t0;
-    for (t0 = 0; lx2[t0]; t0++)
+	for (t0 = 0; lx2[t0]; t0++)
 	lexact2[(int)lx2[t0]] = t0;
-    lexact2['&'] = LX2_BREAK;
-    lexact2[(unsigned char) Meta] = LX2_META;
-    lextok2['*'] = Star;
-    lextok2['?'] = Quest;
-    lextok2['{'] = Inbrace;
-    lextok2['['] = Inbrack;
-    lextok2['$'] = String;
-    lextok2['~'] = Tilde;
-    lextok2['#'] = Pound;
-    lextok2['^'] = Hat;
+	lexact2['&'] = LX2_BREAK;
+	lexact2[(unsigned char) Meta] = LX2_META;
+	lextok2['*'] = Star;
+	lextok2['?'] = Quest;
+	lextok2['{'] = Inbrace;
+	lextok2['['] = Inbrack;
+	lextok2['$'] = String;
+	lextok2['~'] = Tilde;
+	lextok2['#'] = Pound;
+	lextok2['^'] = Hat;
 }
 
 /* initialize lexical state */
@@ -440,8 +440,8 @@ initlextabs(void)
 void
 lexinit(void)
 {
-    nocorrect = dbparens = lexstop = 0;
-    tok = ENDINPUT;
+	nocorrect = dbparens = lexstop = 0;
+	tok = ENDINPUT;
 }
 
 /* add a char to the string buffer */
@@ -450,40 +450,40 @@ lexinit(void)
 void
 add(int c)
 {
-    *lexbuf.ptr++ = c;
-    if (lexbuf.siz == ++lexbuf.len) {
+	*lexbuf.ptr++ = c;
+	if (lexbuf.siz == ++lexbuf.len) {
 	int newbsiz = lexbuf.siz * 2;
 
 	if (newbsiz > inbufct && inbufct > lexbuf.siz)
-	    newbsiz = inbufct;
+		newbsiz = inbufct;
 
 	tokstr = (char *)hrealloc(tokstr, lexbuf.siz, newbsiz);
 	lexbuf.ptr = tokstr + lexbuf.len;
 	/* len == bsiz, so bptr is at the start of newly allocated memory */
 	memset(lexbuf.ptr, 0, newbsiz - lexbuf.siz);
 	lexbuf.siz = newbsiz;
-    }
+	}
 }
 
 #define SETPARBEGIN {							\
 	if ((lexflags & LEXFLAGS_ZLE) && !(inbufflags & INP_ALIAS) &&	\
-	    zlemetacs >= zlemetall+1-inbufct)				\
-	    parbegin = inbufct;		      \
-    }
-#define SETPAREND {						      \
+		zlemetacs >= zlemetall+1-inbufct)				\
+		parbegin = inbufct;			  \
+	}
+#define SETPAREND {							  \
 	if ((lexflags & LEXFLAGS_ZLE) && !(inbufflags & INP_ALIAS) && \
-	    parbegin != -1 && parend == -1) {			      \
-	    if (zlemetacs >= zlemetall + 1 - inbufct)		      \
-		parbegin = -1;					      \
-	    else						      \
-		parend = inbufct;				      \
-	}							      \
-    }
+		parbegin != -1 && parend == -1) {				  \
+		if (zlemetacs >= zlemetall + 1 - inbufct)			  \
+		parbegin = -1;						  \
+		else							  \
+		parend = inbufct;					  \
+	}								  \
+	}
 
 enum {
-    CMD_OR_MATH_CMD,
-    CMD_OR_MATH_MATH,
-    CMD_OR_MATH_ERR
+	CMD_OR_MATH_CMD,
+	CMD_OR_MATH_MATH,
+	CMD_OR_MATH_ERR
 };
 
 /*
@@ -494,41 +494,41 @@ enum {
 static int
 cmd_or_math(int cs_type)
 {
-    int oldlen = lexbuf.len;
-    int c;
-    int oinflags = inbufflags;
+	int oldlen = lexbuf.len;
+	int c;
+	int oinflags = inbufflags;
 
-    cmdpush(cs_type);
-    inbufflags |= INP_APPEND;
-    c = dquote_parse(')', 0);
-    if (!(oinflags & INP_APPEND))
+	cmdpush(cs_type);
+	inbufflags |= INP_APPEND;
+	c = dquote_parse(')', 0);
+	if (!(oinflags & INP_APPEND))
 	inbufflags &= ~INP_APPEND;
-    cmdpop();
-    *lexbuf.ptr = '\0';
-    if (!c) {
+	cmdpop();
+	*lexbuf.ptr = '\0';
+	if (!c) {
 	/* Successfully parsed, see if it was math */
 	c = hgetc();
 	if (c == ')')
-	    return CMD_OR_MATH_MATH; /* yes */
+		return CMD_OR_MATH_MATH; /* yes */
 	hungetc(c);
 	lexstop = 0;
 	c = ')';
-    } else if (lexstop) {
+	} else if (lexstop) {
 	/* we haven't got anything to unget */
 	return CMD_OR_MATH_ERR;
-    }
-    /* else unsuccessful: unget the whole thing */
-    hungetc(c);
-    lexstop = 0;
-    while (lexbuf.len > oldlen && !(errflag & ERRFLAG_ERROR)) {
+	}
+	/* else unsuccessful: unget the whole thing */
+	hungetc(c);
+	lexstop = 0;
+	while (lexbuf.len > oldlen && !(errflag & ERRFLAG_ERROR)) {
 	lexbuf.len--;
 	hungetc(itok(*--lexbuf.ptr) ?
 		ztokens[*lexbuf.ptr - Pound] : *lexbuf.ptr);
-    }
-    if (errflag)
+	}
+	if (errflag)
 	return CMD_OR_MATH_ERR;
-    hungetc('(');
-    return errflag ? CMD_OR_MATH_ERR : CMD_OR_MATH_CMD;
+	hungetc('(');
+	return errflag ? CMD_OR_MATH_ERR : CMD_OR_MATH_CMD;
 }
 
 
@@ -539,96 +539,96 @@ cmd_or_math(int cs_type)
 static int
 cmd_or_math_sub(void)
 {
-    int c = hgetc(), ret;
+	int c = hgetc(), ret;
 
-    if (c == '\\') {
+	if (c == '\\') {
 	c = hgetc();
 	if (c != '\n') {
-	    hungetc(c);
-	    hungetc('\\');
-	    lexstop = 0;
-	    return skipcomm() ? CMD_OR_MATH_ERR : CMD_OR_MATH_CMD;
+		hungetc(c);
+		hungetc('\\');
+		lexstop = 0;
+		return skipcomm() ? CMD_OR_MATH_ERR : CMD_OR_MATH_CMD;
 	}
 	c = hgetc();
-    }
+	}
 
-    if (c == '(') {
+	if (c == '(') {
 	int lexpos = (int)(lexbuf.ptr - tokstr);
 	add(Inpar);
 	add('(');
 	if ((ret = cmd_or_math(CS_MATHSUBST)) == CMD_OR_MATH_MATH) {
-	    tokstr[lexpos] = Inparmath;
-	    add(')');
-	    return CMD_OR_MATH_MATH;
+		tokstr[lexpos] = Inparmath;
+		add(')');
+		return CMD_OR_MATH_MATH;
 	}
 	if (ret == CMD_OR_MATH_ERR)
-	    return CMD_OR_MATH_ERR;
+		return CMD_OR_MATH_ERR;
 	lexbuf.ptr -= 2;
 	lexbuf.len -= 2;
-    } else {
+	} else {
 	hungetc(c);
 	lexstop = 0;
-    }
-    return skipcomm() ? CMD_OR_MATH_ERR : CMD_OR_MATH_CMD;
+	}
+	return skipcomm() ? CMD_OR_MATH_ERR : CMD_OR_MATH_CMD;
 }
 
-/* Check whether we're looking at valid numeric globbing syntax      *
+/* Check whether we're looking at valid numeric globbing syntax	  *
  * (/\<[0-9]*-[0-9]*\>/).  Call pointing just after the opening "<". *
- * Leaves the input in the same place, returning 0 or 1.             */
+ * Leaves the input in the same place, returning 0 or 1.			 */
 
 /**/
 static int
 isnumglob(void)
 {
-    int c, ec = '-', ret = 0;
-    int tbs = 256, n = 0;
-    char *tbuf = (char *)zalloc(tbs);
+	int c, ec = '-', ret = 0;
+	int tbs = 256, n = 0;
+	char *tbuf = (char *)zalloc(tbs);
 
-    while(1) {
+	while(1) {
 	c = hgetc();
 	if(lexstop) {
-	    lexstop = 0;
-	    break;
+		lexstop = 0;
+		break;
 	}
 	tbuf[n++] = c;
 	if(!idigit(c)) {
-	    if(c != ec)
+		if(c != ec)
 		break;
-	    if(ec == '>') {
+		if(ec == '>') {
 		ret = 1;
 		break;
-	    }
-	    ec = '>';
+		}
+		ec = '>';
 	}
 	if(n == tbs)
-	    tbuf = (char *)realloc(tbuf, tbs *= 2);
-    }
-    while(n--)
+		tbuf = (char *)realloc(tbuf, tbs *= 2);
+	}
+	while(n--)
 	hungetc(tbuf[n]);
-    zfree(tbuf, tbs);
-    return ret;
+	zfree(tbuf, tbs);
+	return ret;
 }
 
 /**/
 static enum lextok
 gettok(void)
 {
-    int c, d;
-    int peekfd = -1;
-    enum lextok peek;
+	int c, d;
+	int peekfd = -1;
+	enum lextok peek;
 
   beginning:
-    tokstr = NULL;
-    while (iblank(c = hgetc()) && !lexstop);
-    toklineno = lineno;
-    if (lexstop)
+	tokstr = NULL;
+	while (iblank(c = hgetc()) && !lexstop);
+	toklineno = lineno;
+	if (lexstop)
 	return (errflag) ? LEXERR : ENDINPUT;
-    isfirstln = 0;
-    if ((lexflags & LEXFLAGS_ZLE) && !(inbufflags & INP_ALIAS))
+	isfirstln = 0;
+	if ((lexflags & LEXFLAGS_ZLE) && !(inbufflags & INP_ALIAS))
 	wordbeg = inbufct - (qbang && c == bangchar);
-    hwbegin(-1-(qbang && c == bangchar));
-    /* word includes the last character read and possibly \ before ! */
-    if (dbparens) {
+	hwbegin(-1-(qbang && c == bangchar));
+	/* word includes the last character read and possibly \ before ! */
+	if (dbparens) {
 	lexbuf.len = 0;
 	lexbuf.ptr = tokstr = (char *) hcalloc(lexbuf.siz = LEX_HEAP_SIZE);
 	hungetc(c);
@@ -637,45 +637,45 @@ gettok(void)
 	cmdpop();
 	*lexbuf.ptr = '\0';
 	if (!c && infor) {
-	    infor--;
-	    return DINPAR;
+		infor--;
+		return DINPAR;
 	}
 	if (c || (c = hgetc()) != ')') {
-	    hungetc(c);
-	    return LEXERR;
+		hungetc(c);
+		return LEXERR;
 	}
 	dbparens = 0;
 	return DOUTPAR;
-    } else if (idigit(c)) {	/* handle 1< foo */
+	} else if (idigit(c)) {	/* handle 1< foo */
 	d = hgetc();
 	if(d == '&') {
-	    d = hgetc();
-	    if(d == '>') {
+		d = hgetc();
+		if(d == '>') {
 		peekfd = c - '0';
 		hungetc('>');
 		c = '&';
-	    } else {
+		} else {
 		hungetc(d);
 		lexstop = 0;
 		hungetc('&');
-	    }
+		}
 	} else if (d == '>' || d == '<') {
-	    peekfd = c - '0';
-	    c = d;
+		peekfd = c - '0';
+		c = d;
 	} else {
-	    hungetc(d);
-	    lexstop = 0;
+		hungetc(d);
+		lexstop = 0;
 	}
-    }
+	}
 
-    /* chars in initial position in word */
+	/* chars in initial position in word */
 
-    /*
-     * Handle comments.  There are some special cases when this
-     * is not normal command input: lexflags implies we are examining
-     * a line lexically without it being used for normal command input.
-     */
-    if (c == hashchar && !nocomments &&
+	/*
+	 * Handle comments.  There are some special cases when this
+	 * is not normal command input: lexflags implies we are examining
+	 * a line lexically without it being used for normal command input.
+	 */
+	if (c == hashchar && !nocomments &&
 	(isset(INTERACTIVECOMMENTS) ||
 	 ((!lexflags || (lexflags & LEXFLAGS_COMMENTS)) && !expanding &&
 	  (!interact || unset(SHINSTDIN) || strin)))) {
@@ -683,28 +683,28 @@ gettok(void)
 	 * newlines being inserted into the history. */
 
 	if (lexflags & LEXFLAGS_COMMENTS_KEEP) {
-	    lexbuf.len = 0;
-	    lexbuf.ptr = tokstr =
+		lexbuf.len = 0;
+		lexbuf.ptr = tokstr =
 		(char *)hcalloc(lexbuf.siz = LEX_HEAP_SIZE);
-	    add(c);
+		add(c);
 	}
 	hwabort();
 	while ((c = ingetc()) != '\n' && !lexstop) {
-	    hwaddc(c);
-	    addtoline(c);
-	    if (lexflags & LEXFLAGS_COMMENTS_KEEP)
+		hwaddc(c);
+		addtoline(c);
+		if (lexflags & LEXFLAGS_COMMENTS_KEEP)
 		add(c);
 	}
 
 	if (errflag)
-	    peek = LEXERR;
+		peek = LEXERR;
 	else {
-	    if (lexflags & LEXFLAGS_COMMENTS_KEEP) {
+		if (lexflags & LEXFLAGS_COMMENTS_KEEP) {
 		*lexbuf.ptr = '\0';
 		if (!lexstop)
-		    hungetc(c);
+			hungetc(c);
 		peek = STRING;
-	    } else {
+		} else {
 		hwend();
 		hwbegin(0);
 		hwaddc('\n');
@@ -715,208 +715,208 @@ gettok(void)
 		 * treated specially.
 		 */
 		if ((lexflags & LEXFLAGS_COMMENTS_STRIP) && lexstop)
-		    peek = ENDINPUT;
+			peek = ENDINPUT;
 		else
-		    peek = NEWLIN;
-	    }
+			peek = NEWLIN;
+		}
 	}
 	return peek;
-    }
-    switch (lexact1[(unsigned char) c]) {
-    case LX1_BKSLASH:
+	}
+	switch (lexact1[(unsigned char) c]) {
+	case LX1_BKSLASH:
 	d = hgetc();
 	if (d == '\n')
-	    goto beginning;
+		goto beginning;
 	hungetc(d);
 	lexstop = 0;
 	break;
-    case LX1_NEWLIN:
+	case LX1_NEWLIN:
 	return NEWLIN;
-    case LX1_SEMI:
+	case LX1_SEMI:
 	d = hgetc();
 	if(d == ';')
-	    return DSEMI;
+		return DSEMI;
 	else if(d == '&')
-	    return SEMIAMP;
+		return SEMIAMP;
 	else if (d == '|')
-	    return SEMIBAR;
+		return SEMIBAR;
 	hungetc(d);
 	lexstop = 0;
 	return SEMI;
-    case LX1_AMPER:
+	case LX1_AMPER:
 	d = hgetc();
 	if (d == '&')
-	    return DAMPER;
+		return DAMPER;
 	else if (d == '!' || d == '|')
-	    return AMPERBANG;
+		return AMPERBANG;
 	else if (d == '>') {
-	    tokfd = peekfd;
-	    d = hgetc();
-	    if (d == '!' || d == '|')
-		return OUTANGAMPBANG;
-	    else if (d == '>') {
+		tokfd = peekfd;
 		d = hgetc();
 		if (d == '!' || d == '|')
-		    return DOUTANGAMPBANG;
+		return OUTANGAMPBANG;
+		else if (d == '>') {
+		d = hgetc();
+		if (d == '!' || d == '|')
+			return DOUTANGAMPBANG;
 		hungetc(d);
 		lexstop = 0;
 		return DOUTANGAMP;
-	    }
-	    hungetc(d);
-	    lexstop = 0;
-	    return AMPOUTANG;
+		}
+		hungetc(d);
+		lexstop = 0;
+		return AMPOUTANG;
 	}
 	hungetc(d);
 	lexstop = 0;
 	return AMPER;
-    case LX1_BAR:
+	case LX1_BAR:
 	d = hgetc();
 	if (d == '|' && !incasepat)
-	    return DBAR;
+		return DBAR;
 	else if (d == '&')
-	    return BARAMP;
+		return BARAMP;
 	hungetc(d);
 	lexstop = 0;
 	return BAR;
-    case LX1_INPAR:
+	case LX1_INPAR:
 	d = hgetc();
 	if (d == '(') {
-	    if (infor) {
+		if (infor) {
 		dbparens = 1;
 		return DINPAR;
-	    }
-	    if (incmdpos || (isset(SHGLOB) && !isset(KSHGLOB))) {
+		}
+		if (incmdpos || (isset(SHGLOB) && !isset(KSHGLOB))) {
 		lexbuf.len = 0;
 		lexbuf.ptr = tokstr = (char *)
-		    hcalloc(lexbuf.siz = LEX_HEAP_SIZE);
+			hcalloc(lexbuf.siz = LEX_HEAP_SIZE);
 		switch (cmd_or_math(CS_MATH)) {
 		case CMD_OR_MATH_MATH:
-		    return DINPAR;
+			return DINPAR;
 
 		case CMD_OR_MATH_CMD:
-		    /*
-		     * Not math, so we don't return the contents
-		     * as a string in this case.
-		     */
-		    tokstr = NULL;
-		    return INPAR;
-		    
+			/*
+			 * Not math, so we don't return the contents
+			 * as a string in this case.
+			 */
+			tokstr = NULL;
+			return INPAR;
+			
 		case CMD_OR_MATH_ERR:
-		    /*
-		     * LEXFLAGS_ACTIVE means we came from bufferwords(),
-		     * so we treat as an incomplete math expression
-		     */
-		    if (lexflags & LEXFLAGS_ACTIVE)
+			/*
+			 * LEXFLAGS_ACTIVE means we came from bufferwords(),
+			 * so we treat as an incomplete math expression
+			 */
+			if (lexflags & LEXFLAGS_ACTIVE)
 			tokstr = dyncat("((", tokstr ? tokstr : "");
-		    /* fall through */
+			/* fall through */
 
 		default:
-		    return LEXERR;
+			return LEXERR;
 		}
-	    }
+		}
 	} else if (d == ')')
-	    return INOUTPAR;
+		return INOUTPAR;
 	hungetc(d);
 	lexstop = 0;
 	if (!(isset(SHGLOB) || incond == 1 || incmdpos))
-	    break;
+		break;
 	return INPAR;
-    case LX1_OUTPAR:
+	case LX1_OUTPAR:
 	return OUTPAR;
-    case LX1_INANG:
+	case LX1_INANG:
 	d = hgetc();
 	if (d == '(') {
-	    hungetc(d);
-	    lexstop = 0;
-	    unpeekfd:
-	    if(peekfd != -1) {
+		hungetc(d);
+		lexstop = 0;
+		unpeekfd:
+		if(peekfd != -1) {
 		hungetc(c);
 		c = '0' + peekfd;
-	    }
-	    break;
+		}
+		break;
 	}
 	if (d == '>') {
-	    peek = INOUTANG;
+		peek = INOUTANG;
 	} else if (d == '<') {
-	    int e = hgetc();
+		int e = hgetc();
 
-	    if (e == '(') {
+		if (e == '(') {
 		hungetc(e);
 		hungetc(d);
 		peek = INANG;
-	    } else if (e == '<')
+		} else if (e == '<')
 		peek = TRINANG;
-	    else if (e == '-')
+		else if (e == '-')
 		peek = DINANGDASH;
-	    else {
+		else {
 		hungetc(e);
 		lexstop = 0;
 		peek = DINANG;
-	    }
+		}
 	} else if (d == '&') {
-	    peek = INANGAMP;
+		peek = INANGAMP;
 	} else {
-	    hungetc(d);
-	    if(isnumglob())
+		hungetc(d);
+		if(isnumglob())
 		goto unpeekfd;
-	    peek = INANG;
+		peek = INANG;
 	}
 	tokfd = peekfd;
 	return peek;
-    case LX1_OUTANG:
+	case LX1_OUTANG:
 	d = hgetc();
 	if (d == '(') {
-	    hungetc(d);
-	    goto unpeekfd;
+		hungetc(d);
+		goto unpeekfd;
 	} else if (d == '&') {
-	    d = hgetc();
-	    if (d == '!' || d == '|')
+		d = hgetc();
+		if (d == '!' || d == '|')
 		peek = OUTANGAMPBANG;
-	    else {
+		else {
 		hungetc(d);
 		lexstop = 0;
 		peek = OUTANGAMP;
-	    }
+		}
 	} else if (d == '!' || d == '|')
-	    peek = OUTANGBANG;
+		peek = OUTANGBANG;
 	else if (d == '>') {
-	    d = hgetc();
-	    if (d == '&') {
+		d = hgetc();
+		if (d == '&') {
 		d = hgetc();
 		if (d == '!' || d == '|')
-		    peek = DOUTANGAMPBANG;
+			peek = DOUTANGAMPBANG;
 		else {
-		    hungetc(d);
-		    lexstop = 0;
-		    peek = DOUTANGAMP;
+			hungetc(d);
+			lexstop = 0;
+			peek = DOUTANGAMP;
 		}
-	    } else if (d == '!' || d == '|')
+		} else if (d == '!' || d == '|')
 		peek = DOUTANGBANG;
-	    else if (d == '(') {
+		else if (d == '(') {
 		hungetc(d);
 		hungetc('>');
 		peek = OUTANG;
-	    } else {
+		} else {
 		hungetc(d);
 		lexstop = 0;
 		peek = DOUTANG;
 		if (isset(HISTALLOWCLOBBER))
-		    hwaddc('|');
-	    }
+			hwaddc('|');
+		}
 	} else {
-	    hungetc(d);
-	    lexstop = 0;
-	    peek = OUTANG;
-	    if (!incond && isset(HISTALLOWCLOBBER))
+		hungetc(d);
+		lexstop = 0;
+		peek = OUTANG;
+		if (!incond && isset(HISTALLOWCLOBBER))
 		hwaddc('|');
 	}
 	tokfd = peekfd;
 	return peek;
-    }
+	}
 
-    /* we've started a string, now get the *
-     * rest of it, performing tokenization */
-    return gettokstr(c, 0);
+	/* we've started a string, now get the *
+	 * rest of it, performing tokenization */
+	return gettokstr(c, 0);
 }
 
 /*
@@ -936,181 +936,232 @@ gettok(void)
 static enum lextok
 gettokstr(int c, int sub)
 {
-    int bct = 0, pct = 0, brct = 0, seen_brct = 0, fdpar = 0;
-    int intpos = 1, in_brace_param = 0, cmdsubst = 0;
-    int inquote, unmatched = 0, in_pattern = 0;
-    enum lextok peek;
+	int bct = 0, pct = 0, brct = 0, seen_brct = 0, fdpar = 0;
+	int intpos = 1, in_brace_param = 0, cmdsubst = 0;
+	int inquote, unmatched = 0, in_pattern = 0;
+	enum lextok peek;
 #ifdef DEBUG
-    int ocmdsp = cmdsp;
+	int ocmdsp = cmdsp;
 #endif
 
-    peek = STRING;
-    if (!sub) {
+	peek = STRING;
+	if (!sub) {
 	lexbuf.len = 0;
 	lexbuf.ptr = tokstr = (char *) hcalloc(lexbuf.siz = LEX_HEAP_SIZE);
-    }
-    for (;;) {
+	}
+	for (;;) {
 	int act;
 	int e;
 	int inbl = inblank(c);
 	
 	if (fdpar && !inbl && c != ')')
-	    fdpar = 0;
+		fdpar = 0;
 
 	if (inbl && !in_brace_param && !pct)
-	    act = LX2_BREAK;
+		act = LX2_BREAK;
 	else {
-	    act = lexact2[(unsigned char) c];
-	    c = lextok2[(unsigned char) c];
+		act = lexact2[(unsigned char) c];
+		c = lextok2[(unsigned char) c];
 	}
 	switch (act) {
 	case LX2_BREAK:
-	    if (!in_brace_param && !sub)
+		if (!in_brace_param && !sub)
 		goto brk;
-	    break;
+		break;
 	case LX2_META:
-	    c = hgetc();
+		c = hgetc();
 #ifdef DEBUG
-	    if (lexstop) {
+		if (lexstop) {
 		fputs("BUG: input terminated by Meta\n", stderr);
 		fflush(stderr);
 		goto brk;
-	    }
+		}
 #endif
-	    add(Meta);
-	    break;
+		add(Meta);
+		break;
 	case LX2_OUTPAR:
-	    if (fdpar) {
+		if (fdpar) {
 		/* this is a single word `(   )', treat as INOUTPAR */
 		add(c);
 		*lexbuf.ptr = '\0';
 		return INOUTPAR;
-	    }
-	    if ((sub || in_brace_param) && isset(SHGLOB))
+		}
+		if ((sub || in_brace_param) && isset(SHGLOB))
 		break;
-	    if (!in_brace_param && !pct--) {
+		if (!in_brace_param && !pct--) {
 		if (sub) {
-		    pct = 0;
-		    break;
+			pct = 0;
+			break;
 		} else
-		    goto brk;
-	    }
-	    c = Outpar;
-	    break;
+			goto brk;
+		}
+		c = Outpar;
+		break;
 	case LX2_BAR:
-	    if (!pct && !in_brace_param) {
+		if (!pct && !in_brace_param) {
 		if (sub)
-		    break;
+			break;
 		else
-		    goto brk;
-	    }
-	    if (unset(SHGLOB) || (!sub && !in_brace_param))
+			goto brk;
+		}
+		if (unset(SHGLOB) || (!sub && !in_brace_param))
 		c = Bar;
-	    break;
-	case LX2_STRING:
-	    e = hgetc();
-	    if (e == '\\') {
-		e = hgetc();
-		if (e != '\n') {
-		    hungetc(e);
-		    hungetc('\\');
-		    lexstop = 0;
-		    break;
-		}
-		e = hgetc();
-	    }
-	    if (e == '[') {
-		cmdpush(CS_MATHSUBST);
-		add(String);
-		add(Inbrack);
-		c = dquote_parse(']', sub);
-		cmdpop();
-		if (c) {
-		    peek = LEXERR;
-		    goto brk;
-		}
-		c = Outbrack;
-	    } else if (e == '(') {
+		break;
+		case LX2_STRING:
+				e = hgetc();
+				if (e == '\\') {
+				e = hgetc();
+				if (e != '\n') {
+						hungetc(e);
+						hungetc('\\');
+						lexstop = 0;
+						break;
+				}
+				e = hgetc();
+				}
+				if (e == '[') {
+				int f = hgetc();
+				if (f == '"') {
+						int nesting = 1;
+						cmdpush(CS_BRACKQUOTE);
+						add(Snull);
+						STOPHIST
+						for (;;) {
+								int g = hgetc();
+								if (lexstop) {
+										peek = LEXERR;
+										ALLOWHIST
+										cmdpop();
+										goto brk;
+								}
+								if (g == '"') {
+										int h = hgetc();
+										if (lexstop) { peek = LEXERR; ALLOWHIST cmdpop(); goto brk; }
+										if (h == ']') {
+												if (--nesting == 0) { ALLOWHIST
+														cmdpop();
+														c = Snull;
+														break;
+												} else {
+														add('"'); add(']');
+														continue;
+												}
+										}
+										hungetc(h); lexstop = 0;
+								} else if (g == '$') {
+										int h = hgetc();
+										if (lexstop) { peek = LEXERR; ALLOWHIST cmdpop(); goto brk; }
+										if (h == '[') {
+												int i = hgetc();
+												if (lexstop) { peek = LEXERR; ALLOWHIST cmdpop(); goto brk; }
+												if (i == '"') {
+														nesting++;
+														add('$'); add('['); add('"');
+														continue;
+												}
+												hungetc(i); lexstop = 0;
+										}
+										hungetc(h); lexstop = 0;
+								}
+								add(g);
+						}
+						if (c == Snull)
+								break;
+				} else {
+						hungetc(f);
+						lexstop = 0;
+				}
+				cmdpush(CS_MATHSUBST);
+				add(String);
+				add(Inbrack);
+				c = dquote_parse(']', sub);
+				cmdpop();
+				if (c) {
+						peek = LEXERR;
+						goto brk;
+				}
+				c = Outbrack;
+				} else if (e == '(') {
 		add(String);
 		switch (cmd_or_math_sub()) {
 		case CMD_OR_MATH_CMD:
-		    c = Outpar;
-		    break;
+			c = Outpar;
+			break;
 
 		case CMD_OR_MATH_MATH:
-		    c = Outparmath;
-		    break;
+			c = Outparmath;
+			break;
 
 		default:
-		    peek = LEXERR;
-		    goto brk;
+			peek = LEXERR;
+			goto brk;
 		}
-	    } else {
-		if (e == '{') {
-		    add(c);
-		    c = Inbrace;
-		    ++bct;
-		    cmdpush(CS_BRACEPAR);
-		    if (!in_brace_param) {
-			if ((in_brace_param = bct))
-			    seen_brct = 0;
-		    }
 		} else {
-		    hungetc(e);
-		    lexstop = 0;
+		if (e == '{') {
+			add(c);
+			c = Inbrace;
+			++bct;
+			cmdpush(CS_BRACEPAR);
+			if (!in_brace_param) {
+			if ((in_brace_param = bct))
+				seen_brct = 0;
+			}
+		} else {
+			hungetc(e);
+			lexstop = 0;
 		}
-	    }
-	    break;
+		}
+		break;
 	case LX2_INBRACK:
-	    if (!in_brace_param) {
+		if (!in_brace_param) {
 		brct++;
 		seen_brct = 1;
-	    }
-	    c = Inbrack;
-	    break;
+		}
+		c = Inbrack;
+		break;
 	case LX2_OUTBRACK:
-	    if (!in_brace_param)
+		if (!in_brace_param)
 		brct--;
-	    if (brct < 0)
+		if (brct < 0)
 		brct = 0;
-	    c = Outbrack;
-	    break;
+		c = Outbrack;
+		break;
 	case LX2_INPAR:
-	    if (isset(SHGLOB)) {
+		if (isset(SHGLOB)) {
 		if (sub || in_brace_param)
-		    break;
+			break;
 		if (incasepat > 0 && !lexbuf.len)
-		    return INPAR;
+			return INPAR;
 		if (!isset(KSHGLOB) && lexbuf.len)
-		    goto brk;
-	    }
-	    if (!in_brace_param) {
+			goto brk;
+		}
+		if (!in_brace_param) {
 		if (!sub) {
-		    e = hgetc();
-		    hungetc(e);
-		    lexstop = 0;
-		    /* For command words, parentheses are only
-		     * special at the start.  But now we're tokenising
-		     * the remaining string.  So I don't see what
-		     * the old incmdpos test here is for.
-		     *   pws 1999/6/8
-		     *
-		     * Oh, no.
-		     *  func1(   )
-		     * is a valid function definition in [k]sh.  The best
-		     * thing we can do, without really nasty lookahead tricks,
-		     * is break if we find a blank after a parenthesis.  At
-		     * least this can't happen inside braces or brackets.  We
-		     * only allow this with SHGLOB (set for both sh and ksh).
-		     *
-		     * Things like `print @( |foo)' should still
-		     * work, because [k]sh don't allow multiple words
-		     * in a function definition, so we only do this
-		     * in command position.
-		     *   pws 1999/6/14
-		     */
-		    if (e == ')' || (isset(SHGLOB) && inblank(e) && !bct &&
-				     !brct && !intpos && incmdpos)) {
+			e = hgetc();
+			hungetc(e);
+			lexstop = 0;
+			/* For command words, parentheses are only
+			 * special at the start.  But now we're tokenising
+			 * the remaining string.  So I don't see what
+			 * the old incmdpos test here is for.
+			 *   pws 1999/6/8
+			 *
+			 * Oh, no.
+			 *  func1(   )
+			 * is a valid function definition in [k]sh.  The best
+			 * thing we can do, without really nasty lookahead tricks,
+			 * is break if we find a blank after a parenthesis.  At
+			 * least this can't happen inside braces or brackets.  We
+			 * only allow this with SHGLOB (set for both sh and ksh).
+			 *
+			 * Things like `print @( |foo)' should still
+			 * work, because [k]sh don't allow multiple words
+			 * in a function definition, so we only do this
+			 * in command position.
+			 *   pws 1999/6/14
+			 */
+			if (e == ')' || (isset(SHGLOB) && inblank(e) && !bct &&
+					 !brct && !intpos && incmdpos)) {
 			/*
 			 * Either a () token, or a command word with
 			 * something suspiciously like a ksh function
@@ -1119,7 +1170,7 @@ gettokstr(int c, int sub)
 			 */
 			nocorrect |= 2;
 			goto brk;
-		    }
+			}
 		}
 		/*
 		 * This also handles the [k]sh `foo( )' function definition.
@@ -1130,169 +1181,169 @@ gettokstr(int c, int sub)
 		 * the word, since the (...) must be a separate token.
 		 */
 		if (!pct++ && isset(SHGLOB) && intpos && !bct && !brct)
-		    fdpar = 1;
-	    }
-	    c = Inpar;
-	    break;
+			fdpar = 1;
+		}
+		c = Inpar;
+		break;
 	case LX2_INBRACE:
-	    if ((isset(IGNOREBRACES) && !cmdsubst) || sub)
+		if ((isset(IGNOREBRACES) && !cmdsubst) || sub)
 		c = '{';
-	    else {
+		else {
 		if (!lexbuf.len && incmdpos) {
-		    add('{');
-		    *lexbuf.ptr = '\0';
-		    return STRING;
+			add('{');
+			*lexbuf.ptr = '\0';
+			return STRING;
 		}
 		if (in_brace_param) {
-		    cmdpush(CS_BRACE);
+			cmdpush(CS_BRACE);
 		}
 		bct++;
-	    }
-	    break;
+		}
+		break;
 	case LX2_OUTBRACE:
-	    if ((isset(IGNOREBRACES) || sub) && !in_brace_param)
+		if ((isset(IGNOREBRACES) || sub) && !in_brace_param)
 		break;
-	    if (!bct)
+		if (!bct)
 		break;
-	    if (in_brace_param) {
+		if (in_brace_param) {
 		cmdpop();
-	    }
-	    if (bct-- == in_brace_param) {
+		}
+		if (bct-- == in_brace_param) {
 		if (cmdsubst)
-		    cmdpop();
+			cmdpop();
 		in_brace_param = cmdsubst = in_pattern = 0;
-	    }
-	    c = Outbrace;
-	    break;
-	case LX2_COMMA:
-	    if (unset(IGNOREBRACES) && !sub && bct > in_brace_param)
-		c = Comma;
-	    break;
-	case LX2_OUTANG:
-	    if (in_brace_param || sub)
+		}
+		c = Outbrace;
 		break;
-	    e = hgetc();
-	    if (e != '(') {
+	case LX2_COMMA:
+		if (unset(IGNOREBRACES) && !sub && bct > in_brace_param)
+		c = Comma;
+		break;
+	case LX2_OUTANG:
+		if (in_brace_param || sub)
+		break;
+		e = hgetc();
+		if (e != '(') {
 		hungetc(e);
 		lexstop = 0;
 		goto brk;
-	    }
-	    add(OutangProc);
-	    if (skipcomm()) {
+		}
+		add(OutangProc);
+		if (skipcomm()) {
 		peek = LEXERR;
 		goto brk;
-	    }
-	    c = Outpar;
-	    break;
-	case LX2_INANG:
-	    if (isset(SHGLOB) && sub)
-		break;
-	    e = hgetc();
-	    if (!(in_brace_param || sub) && e == '(') {
-		add(Inang);
-		if (skipcomm()) {
-		    peek = LEXERR;
-		    goto brk;
 		}
 		c = Outpar;
 		break;
-	    }
-	    hungetc(e);
-	    if(isnumglob()) {
+	case LX2_INANG:
+		if (isset(SHGLOB) && sub)
+		break;
+		e = hgetc();
+		if (!(in_brace_param || sub) && e == '(') {
+		add(Inang);
+		if (skipcomm()) {
+			peek = LEXERR;
+			goto brk;
+		}
+		c = Outpar;
+		break;
+		}
+		hungetc(e);
+		if(isnumglob()) {
 		add(Inang);
 		while ((c = hgetc()) != '>')
-		    add(c);
+			add(c);
 		c = Outang;
 		break;
-	    }
-	    lexstop = 0;
-	    if (in_brace_param || sub)
+		}
+		lexstop = 0;
+		if (in_brace_param || sub)
 		break;
-	    goto brk;
+		goto brk;
 	case LX2_EQUALS:
-	    if (!sub) {
+		if (!sub) {
 		if (intpos) {
-		    e = hgetc();
-		    if (e != '(') {
+			e = hgetc();
+			if (e != '(') {
 			hungetc(e);
 			lexstop = 0;
 			c = Equals;
-		    } else {
+			} else {
 			add(Equals);
 			if (skipcomm()) {
-			    peek = LEXERR;
-			    goto brk;
+				peek = LEXERR;
+				goto brk;
 			}
 			c = Outpar;
-		    }
+			}
 		} else if (peek != ENVSTRING &&
 			   (incmdpos || intypeset) && !bct && !brct) {
-		    char *t = tokstr;
-		    if (idigit(*t))
+			char *t = tokstr;
+			if (idigit(*t))
 			while (++t < lexbuf.ptr && idigit(*t));
-		    else {
+			else {
 			int sav = *lexbuf.ptr;
 			*lexbuf.ptr = '\0';
 			t = itype_end(t, INAMESPC, 0);
 			if (t < lexbuf.ptr) {
-			    skipparens(Inbrack, Outbrack, &t);
+				skipparens(Inbrack, Outbrack, &t);
 			} else {
-			    *lexbuf.ptr = sav;
+				*lexbuf.ptr = sav;
 			}
-		    }
-		    if (*t == '+')
+			}
+			if (*t == '+')
 			t++;
-		    if (t == lexbuf.ptr) {
+			if (t == lexbuf.ptr) {
 			e = hgetc();
 			if (e == '(') {
-			    *lexbuf.ptr = '\0';
-			    return ENVARRAY;
+				*lexbuf.ptr = '\0';
+				return ENVARRAY;
 			}
 			hungetc(e);
 			lexstop = 0;
 			peek = ENVSTRING;
 			intpos = 2;
-		    } else
+			} else
 			c = Equals;
 		} else
-		    c = Equals;
-	    }
-	    break;
+			c = Equals;
+		}
+		break;
 	case LX2_BKSLASH:
-	    c = hgetc();
-	    if (c == '\n') {
+		c = hgetc();
+		if (c == '\n') {
 		c = hgetc();
 		if (!lexstop)
-		    continue;
-	    } else {
+			continue;
+		} else {
 		add(Bnull);
 		if (c == (unsigned char) Meta) {
-		    c = hgetc();
+			c = hgetc();
 #ifdef DEBUG
-		    if (lexstop) {
+			if (lexstop) {
 			fputs("BUG: input terminated by Meta\n", stderr);
 			fflush(stderr);
 			goto brk;
-		    }
+			}
 #endif
-		    add(Meta);
+			add(Meta);
 		}
-	    }
-	    if (lexstop)
+		}
+		if (lexstop)
 		goto brk;
-	    break;
+		break;
 	case LX2_QUOTE: {
-	    int strquote = (lexbuf.len && lexbuf.ptr[-1] == String);
+		int strquote = (lexbuf.len && lexbuf.ptr[-1] == String);
 
-	    add(Snull);
-	    cmdpush(CS_QUOTE);
-	    for (;;) {
+		add(Snull);
+		cmdpush(CS_QUOTE);
+		for (;;) {
 		STOPHIST
 		while ((c = hgetc()) != '\'' && !lexstop) {
-		    if (strquote && c == '\\') {
+			if (strquote && c == '\\') {
 			c = hgetc();
 			if (lexstop)
-			    break;
+				break;
 			/*
 			 * Mostly we don't need to do anything special
 			 * with escape backslashes or closing quotes
@@ -1301,159 +1352,159 @@ gettokstr(int c, int sub)
 			 * neatly.
 			 */
 			if (c == '\\' || c == '\'')
-			    add(Bnull);
+				add(Bnull);
 			else
-			    add('\\');
-		    } else if (!sub && isset(CSHJUNKIEQUOTES) && c == '\n') {
+				add('\\');
+			} else if (!sub && isset(CSHJUNKIEQUOTES) && c == '\n') {
 			if (lexbuf.ptr[-1] == '\\')
-			    lexbuf.ptr--, lexbuf.len--;
+				lexbuf.ptr--, lexbuf.len--;
 			else
-			    break;
-		    } else if (in_pattern && c == '/')
+				break;
+			} else if (in_pattern && c == '/')
 			add(Bnull);
-		    add(c);
+			add(c);
 		}
 		ALLOWHIST
 		if (c != '\'') {
-		    unmatched = '\'';
-		    /* Not an error when called from bufferwords() */
-		    if (!(lexflags & LEXFLAGS_ACTIVE))
+			unmatched = '\'';
+			/* Not an error when called from bufferwords() */
+			if (!(lexflags & LEXFLAGS_ACTIVE))
 			peek = LEXERR;
-		    cmdpop();
-		    goto brk;
+			cmdpop();
+			goto brk;
 		}
 		e = hgetc();
 		if (e != '\'' || unset(RCQUOTES) || strquote)
-		    break;
+			break;
 		add(c);
-	    }
-	    cmdpop();
-	    hungetc(e);
-	    lexstop = 0;
-	    c = Snull;
-	    break;
+		}
+		cmdpop();
+		hungetc(e);
+		lexstop = 0;
+		c = Snull;
+		break;
 	}
 	case LX2_DQUOTE:
-	    add(Dnull);
-	    cmdpush(CS_DQUOTE);
-	    c = dquote_parse('"', sub);
-	    cmdpop();
-	    if (c) {
+		add(Dnull);
+		cmdpush(CS_DQUOTE);
+		c = dquote_parse('"', sub);
+		cmdpop();
+		if (c) {
 		unmatched = '"';
 		/* Not an error when called from bufferwords() */
 		if (!(lexflags & LEXFLAGS_ACTIVE))
-		    peek = LEXERR;
+			peek = LEXERR;
 		goto brk;
-	    }
-	    c = Dnull;
-	    break;
+		}
+		c = Dnull;
+		break;
 	case LX2_BQUOTE:
-	    add(Tick);
-	    cmdpush(CS_BQUOTE);
-	    SETPARBEGIN
-	    inquote = 0;
-	    while ((c = hgetc()) != '`' && !lexstop) {
+		add(Tick);
+		cmdpush(CS_BQUOTE);
+		SETPARBEGIN
+		inquote = 0;
+		while ((c = hgetc()) != '`' && !lexstop) {
 		if (c == '\\') {
-		    c = hgetc();
-		    if (c != '\n') {
+			c = hgetc();
+			if (c != '\n') {
 			add(c == '`' || c == '\\' || c == '$' ? Bnull : '\\');
 			add(c);
-		    }
-		    else if (!sub && isset(CSHJUNKIEQUOTES))
+			}
+			else if (!sub && isset(CSHJUNKIEQUOTES))
 			add(c);
 		} else {
-		    if (!sub && isset(CSHJUNKIEQUOTES) && c == '\n') {
+			if (!sub && isset(CSHJUNKIEQUOTES) && c == '\n') {
 			break;
-		    }
-		    add(c);
-		    if (c == '\'') {
+			}
+			add(c);
+			if (c == '\'') {
 			if ((inquote = !inquote))
-			    STOPHIST
+				STOPHIST
 			else
-			    ALLOWHIST
-		    }
+				ALLOWHIST
+			}
 		}
-	    }
-	    if (inquote)
+		}
+		if (inquote)
 		ALLOWHIST
-	    cmdpop();
-	    if (c != '`') {
+		cmdpop();
+		if (c != '`') {
 		unmatched = '`';
 		/* Not an error when called from bufferwords() */
 		if (!(lexflags & LEXFLAGS_ACTIVE))
-		    peek = LEXERR;
+			peek = LEXERR;
 		goto brk;
-	    }
-	    c = Tick;
-	    SETPAREND
-	    break;
+		}
+		c = Tick;
+		SETPAREND
+		break;
 	case LX2_DASH:
-	    /*
-	     * - shouldn't be treated as a special character unless
-	     * we're in a pattern.  Unfortunately, working out for
-	     * sure in complicated expressions whether we're in a
-	     * pattern is tricky.  So we'll make it special and
-	     * turn it back any time we don't need it special.
-	     * This is not ideal as it's a lot of work.
-	     */
-	    c = Dash;
-           break;
+		/*
+		 * - shouldn't be treated as a special character unless
+		 * we're in a pattern.  Unfortunately, working out for
+		 * sure in complicated expressions whether we're in a
+		 * pattern is tricky.  So we'll make it special and
+		 * turn it back any time we don't need it special.
+		 * This is not ideal as it's a lot of work.
+		 */
+		c = Dash;
+		   break;
 	case LX2_BANG:
-	    /*
-	     * Same logic as Dash, for ! to perform negation in range.
-	     */
-	    if (seen_brct && brct)
+		/*
+		 * Same logic as Dash, for ! to perform negation in range.
+		 */
+		if (seen_brct && brct)
 		c = Bang;
-	    else
+		else
 		c = '!';
-	    break;
+		break;
 	case LX2_OTHER:
-	    if (in_brace_param) {
+		if (in_brace_param) {
 		if (c == '/') {
-		    if (in_pattern == 0)
+			if (in_pattern == 0)
 			in_pattern = 2;
-		    else
+			else
 			--in_pattern;
 		}
-	    }
+		}
 	}
 	add(c);
 	c = hgetc();
 	if (intpos)
-	    intpos--;
+		intpos--;
 	if (lexstop)
-	    break;
+		break;
 	if (!cmdsubst && in_brace_param && act == LX2_STRING &&
-	    (c == '|' || c == Bar || c == '{' || c == Inbrace || inblank(c))) {
-	    cmdsubst = in_brace_param;
-	    cmdpush(CS_CURSH);
+		(c == '|' || c == Bar || c == '{' || c == Inbrace || inblank(c))) {
+		cmdsubst = in_brace_param;
+		cmdpush(CS_CURSH);
 	} else if (in_pattern == 2 && c != '/')
-	    in_pattern = 1;
-    }
+		in_pattern = 1;
+	}
   brk:
-    if (errflag) {
+	if (errflag) {
 	if (in_brace_param) {
-	    while(bct >= in_brace_param) {
+		while(bct >= in_brace_param) {
 		if (bct-- == cmdsubst)
-		    cmdpop();
+			cmdpop();
 		cmdpop();
-	    }
+		}
 	}
 	return LEXERR;
-    }
-    hungetc(c);
-    if (unmatched && !(lexflags & LEXFLAGS_ACTIVE))
+	}
+	hungetc(c);
+	if (unmatched && !(lexflags & LEXFLAGS_ACTIVE))
 	zerr("unmatched %c", unmatched);
-    if (in_brace_param) {
+	if (in_brace_param) {
 	while(bct >= in_brace_param) {
-	    if (bct-- == cmdsubst)
+		if (bct-- == cmdsubst)
 		cmdpop();
-	    cmdpop();
+		cmdpop();
 	}
 	zerr("closing brace expected");
-    } else if (unset(IGNOREBRACES) && !sub && lexbuf.len > 1 &&
-	       peek == STRING && lexbuf.ptr[-1] == '}' &&
-	       lexbuf.ptr[-2] != Bnull) {
+	} else if (unset(IGNOREBRACES) && !sub && lexbuf.len > 1 &&
+		   peek == STRING && lexbuf.ptr[-1] == '}' &&
+		   lexbuf.ptr[-2] != Bnull) {
 	/* hack to get {foo} command syntax work */
 	/*
 	 * Alias expansion when parsing command substitution means that
@@ -1467,10 +1518,10 @@ gettokstr(int c, int sub)
 	lexstop = 0;
 	hungetc('}');
 	lex_add_raw = lar;
-    }
-    *lexbuf.ptr = '\0';
-    DPUTS(cmdsp != ocmdsp, "BUG: gettok: cmdstack changed.");
-    return peek;
+	}
+	*lexbuf.ptr = '\0';
+	DPUTS(cmdsp != ocmdsp, "BUG: gettok: cmdstack changed.");
+	return peek;
 }
 
 
@@ -1485,180 +1536,229 @@ gettokstr(int c, int sub)
 static int
 dquote_parse(char endchar, int sub)
 {
-    int pct = 0, brct = 0, bct = 0, intick = 0, err = 0, cmdsubst = 0;
-    int c, bskip = 0;
-    int math = endchar == ')' || endchar == ']' || infor;
-    int zlemath = math && zlemetacs > zlemetall + addedx - inbufct;
+	int pct = 0, brct = 0, bct = 0, intick = 0, err = 0, cmdsubst = 0;
+	int c, bskip = 0;
+	int math = endchar == ')' || endchar == ']' || infor;
+	int zlemath = math && zlemetacs > zlemetall + addedx - inbufct;
 
-    while (((c = hgetc()) != endchar || bct ||
-	    (math && ((pct > 0) || (brct > 0))) ||
-	    intick) && !lexstop) {
-      cont:
+	while (((c = hgetc()) != endchar || bct ||
+		(math && ((pct > 0) || (brct > 0))) ||
+		intick) && !lexstop) {
+	  cont:
 	switch (c) {
 	case '\\':
-	    c = hgetc();
-	    if (c != '\n') {
+		c = hgetc();
+		if (c != '\n') {
 		if (c == '$' || c == '\\' || (c == '}' && !intick && bct) ||
-		    c == endchar || c == '`' ||
-		    (endchar == ']' && (c == '[' || c == ']' ||
+			c == endchar || c == '`' ||
+			(endchar == ']' && (c == '[' || c == ']' ||
 					c == '(' || c == ')' ||
 					c == '{' || c == '}' ||
 					(c == '"' && sub))))
-		    add(Bnull);
+			add(Bnull);
 		else {
-		    /* lexstop is implicitly handled here */
-		    add('\\');
-		    goto cont;
+			/* lexstop is implicitly handled here */
+			add('\\');
+			break;
 		}
-	    } else if (sub || unset(CSHJUNKIEQUOTES) || endchar != '"')
+		} else if (sub || unset(CSHJUNKIEQUOTES) || endchar != '"')
 		continue;
-	    break;
-	case '\n':
-	    err = !sub && isset(CSHJUNKIEQUOTES) && endchar == '"';
-	    break;
-	case '$':
-	    if (intick)
 		break;
-	    c = hgetc();
-	    if (c == '(') {
+	case '\n':
+		err = !sub && isset(CSHJUNKIEQUOTES) && endchar == '"';
+		break;
+	case '$':
+		if (intick)
+		break;
+		c = hgetc();
+		if (c == '(') {
 		add(Qstring);
 		switch (cmd_or_math_sub()) {
 		case CMD_OR_MATH_CMD:
-		    c = Outpar;
-		    break;
+			c = Outpar;
+			break;
 
 		case CMD_OR_MATH_MATH:
-		    c = Outparmath;
-		    break;
+			c = Outparmath;
+			break;
 
 		default:
-		    err = 1;
-		    break;
+			err = 1;
+			break;
 		}
-	    } else if (c == '[') {
-		add(String);
-		add(Inbrack);
-		cmdpush(CS_MATHSUBST);
-		err = dquote_parse(']', sub);
-		cmdpop();
-		c = Outbrack;
-	    } else if (c == '{') {
+				} else if (c == '[') {
+				int f = hgetc();
+				if (f == '"') {
+						int nesting = 1;
+						cmdpush(CS_BRACKQUOTE);
+						STOPHIST
+						for (;;) {
+								int g = hgetc();
+								if (lexstop) {
+										err = 1;
+										ALLOWHIST
+										cmdpop();
+										break;
+								}
+								if (g == '"') {
+										int h = hgetc();
+										if (lexstop) { err = 1; ALLOWHIST cmdpop(); break; }
+										if (h == ']') {
+												if (--nesting == 0) {
+														ALLOWHIST
+														cmdpop();
+														break;
+												} else {
+														add('"'); add(']');
+														continue;
+												}
+										}
+										hungetc(h); lexstop = 0;
+								} else if (g == '$') {
+										int h = hgetc();
+										if (lexstop) { err = 1; ALLOWHIST cmdpop(); break; }
+										if (h == '[') {
+												int i = hgetc();
+												if (lexstop) { err = 1; ALLOWHIST cmdpop(); break; }
+												if (i == '"') {
+														nesting++;
+														add('$'); add('['); add('"');
+														continue;
+												}
+												hungetc(i); lexstop = 0;
+										}
+										hungetc(h); lexstop = 0;
+								}
+								add(g);
+						}
+						continue;
+				} else {
+						hungetc(f);
+						lexstop = 0;
+				}
+				add(String);
+				add(Inbrack);
+				cmdpush(CS_MATHSUBST);
+				err = dquote_parse(']', sub);
+				cmdpop();
+				c = Outbrack;
+				} else if (c == '{') {
 		add(Qstring);
 		c = Inbrace;
 		cmdpush(CS_BRACEPAR);
 		bct++;
-	    } else if (c == '$')
+		} else if (c == '$')
 		add(Qstring);
-	    else {
+		else {
 		hungetc(c);
 		lexstop = 0;
 		c = Qstring;
-	    }
-	    break;
+		}
+		break;
 	case '{':
-	    if (cmdsubst && !intick) {
+		if (cmdsubst && !intick) {
 		/* In nofork substitution, tokenize as if unquoted */
 		c = Inbrace;
 		bskip++;
-	    }
-	    break;
-	case '}':
-	    if (intick || !bct)
+		}
 		break;
-	    c = Outbrace;
-	    if (bskip) {
+	case '}':
+		if (intick || !bct)
+		break;
+		c = Outbrace;
+		if (bskip) {
 		bskip--;
 		break;
-	    }
-	    if (bct-- == cmdsubst) {
+		}
+		if (bct-- == cmdsubst) {
 		cmdsubst = 0;
 		cmdpop();
-	    }
-	    cmdpop();
-	    break;
+		}
+		cmdpop();
+		break;
 	case '`':
-	    c = Qtick;
-	    if (intick == 2)
+		c = Qtick;
+		if (intick == 2)
 		ALLOWHIST
-	    if ((intick = !intick)) {
+		if ((intick = !intick)) {
 		SETPARBEGIN
 		cmdpush(CS_BQUOTE);
-	    } else {
+		} else {
 		SETPAREND
-	        cmdpop();
-	    }
-	    break;
+			cmdpop();
+		}
+		break;
 	case '\'':
-	    if (!intick)
+		if (!intick)
 		break;
-	    if (intick == 1)
+		if (intick == 1)
 		intick = 2, STOPHIST
-	    else
+		else
 		intick = 1, ALLOWHIST
-	    break;
-	case '(':
-	    if (!math || !bct)
-		pct++;
-	    break;
-	case ')':
-	    if (!math || !bct)
-		err = (!pct-- && math);
-	    break;
-	case '[':
-	    if (!math || !bct)
-		brct++;
-	    break;
-	case ']':
-	    if (!math || !bct)
-		err = (!brct-- && math);
-	    break;
-	case '"':
-	    if (intick || (endchar != '"' && !bct))
 		break;
-	    if (bct) {
+	case '(':
+		if (!math || !bct)
+		pct++;
+		break;
+	case ')':
+		if (!math || !bct)
+		err = (!pct-- && math);
+		break;
+	case '[':
+		if (!math || !bct)
+		brct++;
+		break;
+	case ']':
+		if (!math || !bct)
+		err = (!brct-- && math);
+		break;
+	case '"':
+		if (intick || (endchar != '"' && !bct))
+		break;
+		if (bct) {
 		add(Dnull);
 		cmdpush(CS_DQUOTE);
 		err = dquote_parse('"', sub);
 		cmdpop();
 		c = Dnull;
-	    } else
+		} else
 		err = 1;
-	    break;
+		break;
 	}
 	if (err || lexstop)
-	    break;
+		break;
 	add(c);
 	if (!cmdsubst && c == Inbrace) {
-	    /* Check for ${|...} nofork command substitution */
-	    if ((c = hgetc()) && !lexstop) {
+		/* Check for ${|...} nofork command substitution */
+		if ((c = hgetc()) && !lexstop) {
 		if (c == '|' || inblank(c)) {
-		    cmdsubst = bct;
-		    cmdpush(CS_CURSH);
+			cmdsubst = bct;
+			cmdpush(CS_CURSH);
 		}
 		hungetc(c);
-	    }
+		}
 	}
-    }
-    if (intick == 2)
+	}
+	if (intick == 2)
 	ALLOWHIST
-    if (intick) {
+	if (intick) {
 	cmdpop();
-    }
-    while (bct) {
+	}
+	while (bct) {
 	if (bct-- == cmdsubst) {
-	    /*
-	     * You would think this is an error, but if we call it one,
-	     * parsestrnoerr() returns nonzero to subst_parse_str() and
-	     * subsequently "bad substitution" is not reported
-	     */
-	    /* err = 1 */
-	    cmdpop();
+		/*
+		 * You would think this is an error, but if we call it one,
+		 * parsestrnoerr() returns nonzero to subst_parse_str() and
+		 * subsequently "bad substitution" is not reported
+		 */
+		/* err = 1 */
+		cmdpop();
 	}
 	cmdpop();
-    }
-    if (lexstop)
+	}
+	if (lexstop)
 	err = intick || endchar || err;
-    else if (err == 1) {
+	else if (err == 1) {
 	/*
 	 * TODO: as far as I can see, this hack is used in gettokstr()
 	 * to hungetc() a character on an error.  However, I don't
@@ -1670,10 +1770,10 @@ dquote_parse(char endchar, int sub)
 	 * We try to handle the other case by testing for lexstop.
 	 */
 	err = c;
-    }
-    if (zlemath && zlemetacs <= zlemetall + 1 - inbufct)
+	}
+	if (zlemath && zlemetacs <= zlemetall + 1 - inbufct)
 	inwhat = IN_MATH;
-    return err;
+	return err;
 }
 
 /*
@@ -1693,43 +1793,43 @@ dquote_parse(char endchar, int sub)
 mod_export int
 parsestr(char **s)
 {
-    int err;
+	int err;
 
-    if ((err = parsestrnoerr(s))) {
+	if ((err = parsestrnoerr(s))) {
 	untokenize(*s);
 	if (!(errflag & ERRFLAG_INT)) {
-	    if (err > 32 && err < 127)
+		if (err > 32 && err < 127)
 		zerr("parse error near `%c'", err);
-	    else
+		else
 		zerr("parse error");
-	    tok = LEXERR;
+		tok = LEXERR;
 	}
-    }
-    return err;
+	}
+	return err;
 }
 
 /**/
 mod_export int
 parsestrnoerr(char **s)
 {
-    int l = strlen(*s), err;
+	int l = strlen(*s), err;
 
-    zcontext_save();
-    untokenize(*s);
-    inpush(dupstring_wlen(*s, l), 0, NULL);
-    strinbeg(0);
-    lexbuf.len = 0;
-    lexbuf.ptr = tokstr = *s;
-    lexbuf.siz = l + 1;
-    err = dquote_parse('\0', 1);
-    if (tokstr)
+	zcontext_save();
+	untokenize(*s);
+	inpush(dupstring_wlen(*s, l), 0, NULL);
+	strinbeg(0);
+	lexbuf.len = 0;
+	lexbuf.ptr = tokstr = *s;
+	lexbuf.siz = l + 1;
+	err = dquote_parse('\0', 1);
+	if (tokstr)
 	*s = tokstr;
-    *lexbuf.ptr = '\0';
-    strinend();
-    inpop();
-    DPUTS(cmdsp, "BUG: parsestr: cmdstack not empty.");
-    zcontext_restore();
-    return err;
+	*lexbuf.ptr = '\0';
+	strinend();
+	inpop();
+	DPUTS(cmdsp, "BUG: parsestr: cmdstack not empty.");
+	zcontext_restore();
+	return err;
 }
 
 /*
@@ -1742,137 +1842,137 @@ parsestrnoerr(char **s)
 mod_export char *
 parse_subscript(char *s, int sub, int endchar)
 {
-    int l = strlen(s), err, toklen;
-    char *t;
+	int l = strlen(s), err, toklen;
+	char *t;
 
-    if (!*s || *s == endchar)
+	if (!*s || *s == endchar)
 	return 0;
-    zcontext_save();
-    untokenize(t = dupstring_wlen(s, l));
-    inpush(t, 0, NULL);
-    strinbeg(0);
-    /*
-     * Warning to Future Generations:
-     *
-     * This way of passing the subscript through the lexer is brittle.
-     * Code above this for several layers assumes that when we tokenise
-     * the input it goes into the same place as the original string.
-     * However, the lexer may overwrite later bits of the string or
-     * reallocate it, in particular when expanding aliaes.  To get
-     * around this, we copy the string and then copy it back.  This is a
-     * bit more robust but still relies on the underlying assumption of
-     * length preservation.
-     */
-    lexbuf.len = 0;
-    lexbuf.ptr = tokstr = dupstring_wlen(s, l);
-    lexbuf.siz = l + 1;
-    err = dquote_parse(endchar, sub);
-    toklen = (int)(lexbuf.ptr - tokstr);
-    DPUTS(toklen > l, "Bad length for parsed subscript");
-    memcpy(s, tokstr, toklen);
-    if (err) {
+	zcontext_save();
+	untokenize(t = dupstring_wlen(s, l));
+	inpush(t, 0, NULL);
+	strinbeg(0);
+	/*
+	 * Warning to Future Generations:
+	 *
+	 * This way of passing the subscript through the lexer is brittle.
+	 * Code above this for several layers assumes that when we tokenise
+	 * the input it goes into the same place as the original string.
+	 * However, the lexer may overwrite later bits of the string or
+	 * reallocate it, in particular when expanding aliaes.  To get
+	 * around this, we copy the string and then copy it back.  This is a
+	 * bit more robust but still relies on the underlying assumption of
+	 * length preservation.
+	 */
+	lexbuf.len = 0;
+	lexbuf.ptr = tokstr = dupstring_wlen(s, l);
+	lexbuf.siz = l + 1;
+	err = dquote_parse(endchar, sub);
+	toklen = (int)(lexbuf.ptr - tokstr);
+	DPUTS(toklen > l, "Bad length for parsed subscript");
+	memcpy(s, tokstr, toklen);
+	if (err) {
 	char *strend = s + toklen;
 	err = *strend;
 	*strend = '\0';
 	untokenize(s);
 	*strend = err;
 	s = NULL;
-    } else {
+	} else {
 	s += toklen;
-    }
-    strinend();
-    inpop();
-    DPUTS(cmdsp, "BUG: parse_subscript: cmdstack not empty.");
-    zcontext_restore();
-    return s;
+	}
+	strinend();
+	inpop();
+	DPUTS(cmdsp, "BUG: parse_subscript: cmdstack not empty.");
+	zcontext_restore();
+	return s;
 }
 
 /* Tokenize a string given in s. Parsing is done as if s were a normal *
  * command-line argument but it may contain separators.  This is used  *
- * to parse the right-hand side of ${...%...} substitutions.           */
+ * to parse the right-hand side of ${...%...} substitutions.		   */
 
 /**/
 mod_export int
 parse_subst_string(char *s)
 {
-    int c, l = strlen(s), err;
-    char *ptr;
-    enum lextok ctok;
+	int c, l = strlen(s), err;
+	char *ptr;
+	enum lextok ctok;
 
-    if (!*s || !strcmp(s, nulstring))
+	if (!*s || !strcmp(s, nulstring))
 	return 0;
-    zcontext_save();
-    untokenize(s);
-    inpush(dupstring_wlen(s, l), 0, NULL);
-    strinbeg(0);
-    lexbuf.len = 0;
-    lexbuf.ptr = tokstr = s;
-    lexbuf.siz = l + 1;
-    c = hgetc();
-    ctok = gettokstr(c, 1);
-    err = errflag;
-    strinend();
-    inpop();
-    DPUTS(cmdsp, "BUG: parse_subst_string: cmdstack not empty.");
-    zcontext_restore();
-    /* Keep any interrupt error status */
-    errflag = err | (errflag & ERRFLAG_INT);
-    if (ctok == LEXERR) {
+	zcontext_save();
+	untokenize(s);
+	inpush(dupstring_wlen(s, l), 0, NULL);
+	strinbeg(0);
+	lexbuf.len = 0;
+	lexbuf.ptr = tokstr = s;
+	lexbuf.siz = l + 1;
+	c = hgetc();
+	ctok = gettokstr(c, 1);
+	err = errflag;
+	strinend();
+	inpop();
+	DPUTS(cmdsp, "BUG: parse_subst_string: cmdstack not empty.");
+	zcontext_restore();
+	/* Keep any interrupt error status */
+	errflag = err | (errflag & ERRFLAG_INT);
+	if (ctok == LEXERR) {
 	untokenize(s);
 	return 1;
-    }
+	}
 #ifdef DEBUG
-    /*
-     * Historical note: we used to check here for olen (the value of lexbuf.len
-     * before zcontext_restore()) == l, but that's not necessarily the case if
-     * we stripped an RCQUOTE.
-     */
-    if (ctok != STRING || (errflag && !noerrs)) {
+	/*
+	 * Historical note: we used to check here for olen (the value of lexbuf.len
+	 * before zcontext_restore()) == l, but that's not necessarily the case if
+	 * we stripped an RCQUOTE.
+	 */
+	if (ctok != STRING || (errflag && !noerrs)) {
 	fprintf(stderr, "Oops. Bug in parse_subst_string: %s\n",
 		errflag ? "errflag" : "ctok != STRING");
 	fflush(stderr);
 	untokenize(s);
 	return 1;
-    }
+	}
 #endif
-    /* Check for $'...' quoting.  This needs special handling. */
-    for (ptr = s; *ptr; )
-    {
+	/* Check for $'...' quoting.  This needs special handling. */
+	for (ptr = s; *ptr; )
+	{
 	if (*ptr == String && ptr[1] == Snull)
 	{
-	    char *t;
-	    int len, tlen, diff;
-	    t = getkeystring(ptr + 2, &len, GETKEYS_DOLLARS_QUOTE, NULL);
-	    len += 2;
-	    tlen = strlen(t);
-	    diff = len - tlen;
-	    /*
-	     * Yuk.
-	     * parse_subst_string() currently handles strings in-place.
-	     * That's not so easy to fix without knowing whether
-	     * additional memory should come off the heap or
-	     * otherwise.  So we cheat by copying the unquoted string
-	     * into place, unless it's too long.  That's not the
-	     * normal case, but I'm worried there are pathological
-	     * cases with converting metafied multibyte strings.
-	     * If someone can prove there aren't I will be very happy.
-	     */
-	    if (diff < 0) {
+		char *t;
+		int len, tlen, diff;
+		t = getkeystring(ptr + 2, &len, GETKEYS_DOLLARS_QUOTE, NULL);
+		len += 2;
+		tlen = strlen(t);
+		diff = len - tlen;
+		/*
+		 * Yuk.
+		 * parse_subst_string() currently handles strings in-place.
+		 * That's not so easy to fix without knowing whether
+		 * additional memory should come off the heap or
+		 * otherwise.  So we cheat by copying the unquoted string
+		 * into place, unless it's too long.  That's not the
+		 * normal case, but I'm worried there are pathological
+		 * cases with converting metafied multibyte strings.
+		 * If someone can prove there aren't I will be very happy.
+		 */
+		if (diff < 0) {
 		DPUTS(1, "$'...' subst too long: fix get_parse_string()");
 		return 1;
-	    }
-	    memcpy(ptr, t, tlen);
-	    ptr += tlen;
-	    if (diff > 0) {
+		}
+		memcpy(ptr, t, tlen);
+		ptr += tlen;
+		if (diff > 0) {
 		char *dptr = ptr;
 		char *sptr = ptr + diff;
 		while ((*dptr++ = *sptr++))
-		    ;
-	    }
+			;
+		}
 	} else
-	    ptr++;
-    }
-    return 0;
+		ptr++;
+	}
+	return 0;
 }
 
 /* Called below to report word positions. */
@@ -1881,19 +1981,19 @@ parse_subst_string(char *s)
 static void
 gotword(void)
 {
-    int nwe = zlemetall + 1 - inbufct + (addedx == 2 ? 1 : 0);
-    if (zlemetacs <= nwe) {
+	int nwe = zlemetall + 1 - inbufct + (addedx == 2 ? 1 : 0);
+	if (zlemetacs <= nwe) {
 	int nwb = zlemetall - wordbeg + addedx;
 	if (zlemetacs >= nwb) {
-	    wb = nwb;
-	    we = nwe;
+		wb = nwb;
+		we = nwe;
 	} else {
-	    wb = zlemetacs + addedx;
-	    if (we < wb)
+		wb = zlemetacs + addedx;
+		if (we < wb)
 		we = wb;
 	}
 	lexflags = 0;
-    }
+	}
 }
 
 /* Check if current lex text matches an alias: 1 if so, else 0 */
@@ -1901,21 +2001,21 @@ gotword(void)
 static int
 checkalias(void)
 {
-    Alias an;
+	Alias an;
 
-    if (!zshlextext)
+	if (!zshlextext)
 	return 0;
 
-    if (!noaliases && isset(ALIASESOPT) &&
+	if (!noaliases && isset(ALIASESOPT) &&
 	(!isset(POSIXALIASES) ||
 	 (tok == STRING && !reswdtab->getnode(reswdtab, zshlextext)))) {
 	char *suf;
 
 	an = (Alias) aliastab->getnode(aliastab, zshlextext);
 	if (an && !an->inuse &&
-	    ((an->node.flags & ALIAS_GLOBAL) ||
-	     (incmdpos && tok == STRING) || inalmore)) {
-	    if (!lexstop) {
+		((an->node.flags & ALIAS_GLOBAL) ||
+		 (incmdpos && tok == STRING) || inalmore)) {
+		if (!lexstop) {
 		/*
 		 * Tokens that don't require a space after, get one,
 		 * because they are treated as if preceded by one.
@@ -1923,27 +2023,27 @@ checkalias(void)
 		int c = hgetc();
 		hungetc(c);
 		if (!iblank(c))
-		    inpush(" ", INP_ALIAS, 0);
-	    }
-	    inpush(an->text, INP_ALIAS, an);
-	    if (an->text[0] == ' ' && !(an->node.flags & ALIAS_GLOBAL))
+			inpush(" ", INP_ALIAS, 0);
+		}
+		inpush(an->text, INP_ALIAS, an);
+		if (an->text[0] == ' ' && !(an->node.flags & ALIAS_GLOBAL))
 		aliasspaceflag = 1;
-	    lexstop = 0;
-	    return 1;
+		lexstop = 0;
+		return 1;
 	}
 	if ((suf = strrchr(zshlextext, '.')) && suf[1] &&
-	    suf > zshlextext && suf[-1] != Meta &&
-	    (an = (Alias)sufaliastab->getnode(sufaliastab, suf+1)) &&
-	    !an->inuse && incmdpos) {
-	    inpush(dupstring(zshlextext), INP_ALIAS, an);
-	    inpush(" ", INP_ALIAS, NULL);
-	    inpush(an->text, INP_ALIAS, NULL);
-	    lexstop = 0;
-	    return 1;
+		suf > zshlextext && suf[-1] != Meta &&
+		(an = (Alias)sufaliastab->getnode(sufaliastab, suf+1)) &&
+		!an->inuse && incmdpos) {
+		inpush(dupstring(zshlextext), INP_ALIAS, an);
+		inpush(" ", INP_ALIAS, NULL);
+		inpush(an->text, INP_ALIAS, NULL);
+		lexstop = 0;
+		return 1;
 	}
-    }
+	}
 
-    return 0;
+	return 0;
 }
 
 /* expand aliases and reserved words */
@@ -1952,119 +2052,119 @@ checkalias(void)
 int
 exalias(void)
 {
-    Reswd rw;
+	Reswd rw;
 
-    hwend();
-    if (interact && isset(SHINSTDIN) && !strin && incasepat <= 0 &&
+	hwend();
+	if (interact && isset(SHINSTDIN) && !strin && incasepat <= 0 &&
 	tok == STRING && !nocorrect && !(inbufflags & INP_ALIAS) &&
 	!hist_is_in_word()  &&
 	(isset(CORRECTALL) || (isset(CORRECT) && incmdpos)))
 	spckword(&tokstr, 1, incmdpos, 1);
 
-    if (!tokstr) {
+	if (!tokstr) {
 	zshlextext = tokstrings[tok];
 
 	if (tok == NEWLIN)
-	    return 0;
+		return 0;
 	return checkalias();
-    } else {
+	} else {
 	VARARR(char, copy, (strlen(tokstr) + 1));
 
 	if (has_token(tokstr)) {
-	    char *p, *t;
+		char *p, *t;
 
-	    zshlextext = p = copy;
-	    for (t = tokstr;
+		zshlextext = p = copy;
+		for (t = tokstr;
 		 (*p++ = itok(*t) ? ztokens[*t++ - Pound] : *t++););
 	} else
-	    zshlextext = tokstr;
+		zshlextext = tokstr;
 
 	if ((lexflags & LEXFLAGS_ZLE) && !(inbufflags & INP_ALIAS)) {
-	    int zp = lexflags;
+		int zp = lexflags;
 
-	    gotword();
-	    if ((zp & LEXFLAGS_ZLE) && !lexflags) {
+		gotword();
+		if ((zp & LEXFLAGS_ZLE) && !lexflags) {
 		if (zshlextext == copy)
-		    zshlextext = tokstr;
+			zshlextext = tokstr;
 		return 0;
-	    }
+		}
 	}
 
 	if (tok == STRING) {
-	    /* Check for an alias */
-	    if ((zshlextext != copy || !isset(POSIXALIASES)) && checkalias()) {
+		/* Check for an alias */
+		if ((zshlextext != copy || !isset(POSIXALIASES)) && checkalias()) {
 		if (zshlextext == copy)
-		    zshlextext = tokstr;
+			zshlextext = tokstr;
 		return 1;
-	    }
+		}
 
-	    /* Then check for a reserved word */
-	    if ((incmdpos ||
+		/* Then check for a reserved word */
+		if ((incmdpos ||
 		 (unset(IGNOREBRACES) && unset(IGNORECLOSEBRACES) &&
 		  zshlextext[0] == '}' && !zshlextext[1])) &&
 		(rw = (Reswd) reswdtab->getnode(reswdtab, zshlextext))) {
 		tok = rw->token;
 		inrepeat_ = (tok == REPEAT);
 		if (tok == DINBRACK)
-		    incond = 1;
-	    } else if (incond && !strcmp(zshlextext, "]]")) {
+			incond = 1;
+		} else if (incond && !strcmp(zshlextext, "]]")) {
 		tok = DOUTBRACK;
 		incond = 0;
-	    } else if (incond == 1 && zshlextext[0] == '!' && !zshlextext[1])
+		} else if (incond == 1 && zshlextext[0] == '!' && !zshlextext[1])
 		tok = BANG;
 	}
 	inalmore = 0;
 	if (zshlextext == copy)
-	    zshlextext = tokstr;
-    }
-    return 0;
+		zshlextext = tokstr;
+	}
+	return 0;
 }
 
 /**/
 void
 zshlex_raw_add(int c)
 {
-    if (!lex_add_raw)
+	if (!lex_add_raw)
 	return;
 
-    *lexbuf_raw.ptr++ = c;
-    if (lexbuf_raw.siz == ++lexbuf_raw.len) {
+	*lexbuf_raw.ptr++ = c;
+	if (lexbuf_raw.siz == ++lexbuf_raw.len) {
 	int newbsiz = lexbuf_raw.siz * 2;
 
 	tokstr_raw = (char *)hrealloc(tokstr_raw, lexbuf_raw.siz, newbsiz);
 	lexbuf_raw.ptr = tokstr_raw + lexbuf_raw.len;
 	memset(lexbuf_raw.ptr, 0, newbsiz - lexbuf_raw.siz);
 	lexbuf_raw.siz = newbsiz;
-    }
+	}
 }
 
 /**/
 void
 zshlex_raw_back(void)
 {
-    if (!lex_add_raw)
+	if (!lex_add_raw)
 	return;
-    lexbuf_raw.ptr--;
-    lexbuf_raw.len--;
+	lexbuf_raw.ptr--;
+	lexbuf_raw.len--;
 }
 
 /**/
 int
 zshlex_raw_mark(int offset)
 {
-    if (!lex_add_raw)
+	if (!lex_add_raw)
 	return 0;
-    return lexbuf_raw.len + offset;
+	return lexbuf_raw.len + offset;
 }
 
 /**/
 void
 zshlex_raw_back_to_mark(int mark)
 {
-    if (!lex_add_raw)
+	if (!lex_add_raw)
 	return;
-    lexbuf_raw.ptr = tokstr_raw + mark;
-    lexbuf_raw.len = mark;
+	lexbuf_raw.ptr = tokstr_raw + mark;
+	lexbuf_raw.len = mark;
 }
 
 /*
@@ -2082,89 +2182,89 @@ static int
 skipcomm(void)
 {
 #ifdef ZSH_OLD_SKIPCOMM
-    int pct = 1, c, start = 1;
+	int pct = 1, c, start = 1;
 
-    cmdpush(CS_CMDSUBST);
-    SETPARBEGIN
-    c = Inpar;
-    do {
+	cmdpush(CS_CMDSUBST);
+	SETPARBEGIN
+	c = Inpar;
+	do {
 	int iswhite;
 	add(c);
 	c = hgetc();
 	if (itok(c) || lexstop)
-	    break;
+		break;
 	iswhite = inblank(c);
 	switch (c) {
 	case '(':
-	    pct++;
-	    break;
+		pct++;
+		break;
 	case ')':
-	    pct--;
-	    break;
+		pct--;
+		break;
 	case '\\':
-	    add(c);
-	    c = hgetc();
-	    break;
+		add(c);
+		c = hgetc();
+		break;
 	case '\'': {
-	    int strquote = lexbuf.ptr[-1] == '$';
-	    add(c);
-	    STOPHIST
-	    while ((c = hgetc()) != '\'' && !lexstop) {
+		int strquote = lexbuf.ptr[-1] == '$';
+		add(c);
+		STOPHIST
+		while ((c = hgetc()) != '\'' && !lexstop) {
 		if (c == '\\' && strquote) {
-		    add(c);
-		    c = hgetc();
+			add(c);
+			c = hgetc();
 		}
 		add(c);
-	    }
-	    ALLOWHIST
-	    break;
+		}
+		ALLOWHIST
+		break;
 	}
 	case '\"':
-	    add(c);
-	    while ((c = hgetc()) != '\"' && !lexstop)
+		add(c);
+		while ((c = hgetc()) != '\"' && !lexstop)
 		if (c == '\\') {
-		    add(c);
-		    add(hgetc());
+			add(c);
+			add(hgetc());
 		} else
-		    add(c);
-	    break;
+			add(c);
+		break;
 	case '`':
-	    add(c);
-	    while ((c = hgetc()) != '`' && !lexstop)
+		add(c);
+		while ((c = hgetc()) != '`' && !lexstop)
 		if (c == '\\')
-		    add(c), add(hgetc());
+			add(c), add(hgetc());
 		else
-		    add(c);
-	    break;
+			add(c);
+		break;
 	case '#':
-	    if (start) {
+		if (start) {
 		add(c);
 		while ((c = hgetc()) != '\n' && !lexstop)
-		    add(c);
+			add(c);
 		iswhite = 1;
-	    }
-	    break;
+		}
+		break;
 	}
 	start = iswhite;
-    }
-    while (pct);
-    if (!lexstop)
+	}
+	while (pct);
+	if (!lexstop)
 	SETPAREND
-    cmdpop();
-    return lexstop;
+	cmdpop();
+	return lexstop;
 #else
-    char *new_tokstr;
-    int new_lexstop, new_lex_add_raw;
-    int save_infor = infor;
-    struct lexbufstate new_lexbuf;
+	char *new_tokstr;
+	int new_lexstop, new_lex_add_raw;
+	int save_infor = infor;
+	struct lexbufstate new_lexbuf;
 
-    infor = 0;
-    cmdpush(CS_CMDSUBST);
-    SETPARBEGIN
-    add(Inpar);
+	infor = 0;
+	cmdpush(CS_CMDSUBST);
+	SETPARBEGIN
+	add(Inpar);
 
-    new_lex_add_raw = lex_add_raw + 1;
-    if (!lex_add_raw) {
+	new_lex_add_raw = lex_add_raw + 1;
+	if (!lex_add_raw) {
 	/*
 	 * We'll combine the string so far with the input
 	 * read in for the command substitution.  To do this
@@ -2194,10 +2294,10 @@ skipcomm(void)
 	 * I never wanted to be a software engineer, you know.
 	 */
 	if (inbufflags & INP_ALIAS)
-	    inbufflags |= INP_RAW_KEEP;
+		inbufflags |= INP_RAW_KEEP;
 	zcontext_save_partial(ZCONTEXT_LEX|ZCONTEXT_PARSE);
 	hist_in_word(1);
-    } else {
+	} else {
 	/*
 	 * Set up for nested command substitution, however
 	 * we don't actually need the string until we get
@@ -2211,67 +2311,67 @@ skipcomm(void)
 	new_lexbuf = lexbuf_raw;
 
 	zcontext_save_partial(ZCONTEXT_LEX|ZCONTEXT_PARSE);
-    }
-    tokstr_raw = new_tokstr;
-    lexbuf_raw = new_lexbuf;
-    lex_add_raw = new_lex_add_raw;
-    /*
-     * Don't do any ZLE specials down here: they're only needed
-     * when we return the string from the recursive parse.
-     * (TBD: this probably means we should be initialising lexflags
-     * more consistently.)
-     *
-     * Note that in that case we're still using the ZLE line reading
-     * function at the history layer --- this is consistent with the
-     * intention of maintaining the history and input layers across
-     * the recursive parsing.
-     *
-     * Also turn off LEXFLAGS_NEWLINE because this is already skipping
-     * across the entire construct, and parse_event() needs embedded
-     * newlines to be "real" when looking for the OUTPAR token.
-     */
-    lexflags &= ~(LEXFLAGS_ZLE|LEXFLAGS_NEWLINE);
-    dbparens = 0;	/* restored by zcontext_restore_partial() */
+	}
+	tokstr_raw = new_tokstr;
+	lexbuf_raw = new_lexbuf;
+	lex_add_raw = new_lex_add_raw;
+	/*
+	 * Don't do any ZLE specials down here: they're only needed
+	 * when we return the string from the recursive parse.
+	 * (TBD: this probably means we should be initialising lexflags
+	 * more consistently.)
+	 *
+	 * Note that in that case we're still using the ZLE line reading
+	 * function at the history layer --- this is consistent with the
+	 * intention of maintaining the history and input layers across
+	 * the recursive parsing.
+	 *
+	 * Also turn off LEXFLAGS_NEWLINE because this is already skipping
+	 * across the entire construct, and parse_event() needs embedded
+	 * newlines to be "real" when looking for the OUTPAR token.
+	 */
+	lexflags &= ~(LEXFLAGS_ZLE|LEXFLAGS_NEWLINE);
+	dbparens = 0;	/* restored by zcontext_restore_partial() */
 
-    if (!parse_event(OUTPAR) || tok != OUTPAR) {
+	if (!parse_event(OUTPAR) || tok != OUTPAR) {
 	if (strin) {
-	    /*
-	     * Get the rest of the string raw since we don't
-	     * know where this token ends.
-	     */
-	    while (!lexstop)
+		/*
+		 * Get the rest of the string raw since we don't
+		 * know where this token ends.
+		 */
+		while (!lexstop)
 		(void)ingetc();
 	} else
-	    lexstop = 1;
-    }
-     /* Outpar lexical token gets added in caller if present */
+		lexstop = 1;
+	}
+	 /* Outpar lexical token gets added in caller if present */
 
-    /*
-     * We're going to keep the full raw input string
-     * as the current token string after popping the stack.
-     */
-    new_tokstr = tokstr_raw;
-    new_lexbuf = lexbuf_raw;
-    /*
-     * We're also going to propagate the lexical state:
-     * if we couldn't parse the command substitution we
-     * can't continue.
-     */
-    new_lexstop = lexstop;
+	/*
+	 * We're going to keep the full raw input string
+	 * as the current token string after popping the stack.
+	 */
+	new_tokstr = tokstr_raw;
+	new_lexbuf = lexbuf_raw;
+	/*
+	 * We're also going to propagate the lexical state:
+	 * if we couldn't parse the command substitution we
+	 * can't continue.
+	 */
+	new_lexstop = lexstop;
 
-    zcontext_restore_partial(ZCONTEXT_LEX|ZCONTEXT_PARSE);
+	zcontext_restore_partial(ZCONTEXT_LEX|ZCONTEXT_PARSE);
 
-    if (lex_add_raw) {
+	if (lex_add_raw) {
 	/*
 	 * Keep going, so retain the raw variables.
 	 */
 	tokstr_raw = new_tokstr;
 	lexbuf_raw = new_lexbuf;
-    } else {
+	} else {
 	if (!new_lexstop) {
-	    /* Ignore the ')' added on input */
-	    new_lexbuf.len--;
-	    *--new_lexbuf.ptr = '\0';
+		/* Ignore the ')' added on input */
+		new_lexbuf.len--;
+		*--new_lexbuf.ptr = '\0';
 	}
 
 	/*
@@ -2282,13 +2382,13 @@ skipcomm(void)
 	lexbuf = new_lexbuf;
 	lexstop = new_lexstop;
 	hist_in_word(0);
-    }
+	}
 
-    if (!lexstop)
+	if (!lexstop)
 	SETPAREND
-    cmdpop();
-    infor = save_infor;
+	cmdpop();
+	infor = save_infor;
 
-    return lexstop;
+	return lexstop;
 #endif
 }
